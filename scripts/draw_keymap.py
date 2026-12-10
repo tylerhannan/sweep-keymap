@@ -29,6 +29,8 @@ ALIASES = {
     "KC_RBRACKET": "KC_RBRC",
     "KC_BSPACE": "KC_BSPC",
     "QK_CAPS_WORD_TOGGLE": "CW_TOGG",
+    "KC_LSHIFT": "KC_LSFT",
+    "KC_PGDOWN": "KC_PGDN",
 }
 
 

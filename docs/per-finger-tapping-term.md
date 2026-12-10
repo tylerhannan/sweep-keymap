@@ -1,5 +1,8 @@
 # Follow-up: static per-finger tapping terms (Option 2)
 
+> Not needed for now: Chordal Hold and Flow Tap (runtime QMK Settings) fixed the
+> misfires with a single 220 ms term. Kept for reference. The numbers below predate that.
+
 This repo currently uses a **single global tapping term** that's adjustable at
 runtime from Vial (QMK Settings). See the README *Settings* section for the why.
 

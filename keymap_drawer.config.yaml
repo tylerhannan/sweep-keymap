@@ -19,6 +19,14 @@ parse_config:
     KC_DOWN: ↓
     KC_UP: ↑
     KC_RIGHT: →
+    KC_LALT: Alt
+    KC_LGUI: Gui
+    KC_LSFT: Shift
+    KC_HOME: Home
+    KC_END: End
+    KC_PGUP: PgUp
+    KC_PGDN: PgDn
+    KC_DELETE: ⌦
     ALL_T(KC_ENTER): {t: ⏎, h: Hyper}
     CW_TOGG: Caps Word
     LSFT(KC_1): '!'

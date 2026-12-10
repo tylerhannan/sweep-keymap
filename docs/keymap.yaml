@@ -58,25 +58,25 @@ layers:
   - '9'
   - '0'
   - Esc
-  - ''
-  - ''
-  - ''
+  - Alt
+  - Gui
+  - Shift
   - ''
   - ←
   - ↓
   - ↑
   - →
   - ⌫
+  - Home
+  - PgUp
+  - PgDn
+  - End
   - ''
   - ''
   - ''
   - ''
   - ''
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - ⌦
   - type: held
   - t: ▽
     type: trans

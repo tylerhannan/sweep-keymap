@@ -32,7 +32,8 @@ Labels live in `keymap_drawer.config.yaml`.
 
 Getting to each layer:
 
-- Nav (numbers and arrows): hold the left outer thumb (`MO1`).
+- Nav (numbers, arrows, Home/End/PgUp/PgDn, Del): hold the left outer thumb (`MO1`).
+  Plain Alt, Gui, and Shift sit on `S D F` (same order as Base) for selecting and jumping by word with the arrows.
 - Sym: hold the right outer thumb (`MO2`).
 - Mouse / Media: hold both outer thumbs (`MO3` sits on the other thumb in Nav and Sym).
 
@@ -52,16 +53,22 @@ Tuned to minimize accidental home-row mods:
 
 | Setting | Value |
 |---|---|
-| Tapping Term | 290 ms (set live in Vial; compile-time default 290) |
-| Permissive Hold | on (runtime, via QMK Settings) |
+| Tapping Term | 220 ms (set live in Vial; compile-time default 220) |
+| Permissive Hold | on |
+| Chordal Hold | on |
+| Flow Tap | 150 ms |
+| Quick Tap Term | 120 ms |
 | Mod-tap interrupt | QMK default (hold not selected on interrupt) |
 | Retro Tapping | off |
 
-The tapping term is a single global value, tunable at runtime from Vial's QMK
-Settings (no reflash); currently 290 ms. Permissive Hold is enabled (also a
-runtime QMK Setting) to favour intended chords on the home-row mods. A static
-per-finger split (longer term on the pinky/ring mods) is a documented
-follow-up — see [`docs/per-finger-tapping-term.md`](docs/per-finger-tapping-term.md).
+All of these are runtime QMK Settings in Vial (Tap-Hold tab), so no reflash is needed to change them.
+
+Chordal Hold settles a home-row mod as a tap when the next key is on the same hand,
+so rolls like `as` or `jk` stay letters. That means mods are opposite-hand: Cmd+Space
+is `K`+Space, Cmd+C is `K`+`C`, Cmd+L is `D`+`L`. A same-hand chord still works if the
+mod is held past the tapping term first. Flow Tap makes a home-row key a tap if it's
+pressed within 150 ms of the previous key, so pause briefly before a shortcut mid-typing.
+With both on, the tapping term came down from 290 ms to 220 ms.
 
 Combos: `Q+W` → Tab, `I+O` → Bksp
 Right inner thumb: `ALL_T(KC_ENTER)`, tap = Enter, hold = Hyper (window management on macOS); outer thumb = `MO2`. This mirrors the left (outer = `MO1`, inner = Space).
@@ -137,11 +144,9 @@ external media; flash from an unrestricted computer):
 - [x] Enable Caps Word: `CAPS_WORD_ENABLE = yes` in `rules.mk`, flashed and
       bound to `CW_TOGG` on Layer 2 (right index). Auto-ends on space; good for
       `SCREAMING_SNAKE_CASE`.
-- [ ] Optional follow-up — static per-finger tapping terms: tune the global term
-      live in Vial first; if the pinky/ring mods still misfire, switch to a static
-      split (~290 ms on `LCTL_T(KC_A)`, `RCTL_T(KC_QUOTE)`, `LALT_T(KC_S)`,
-      `RALT_T(KC_L)`). Requires a one-line vial-qmk patch — see
-      [`docs/per-finger-tapping-term.md`](docs/per-finger-tapping-term.md).
+- [x] ~~Static per-finger tapping terms~~: dropped. Chordal Hold and Flow Tap
+      fixed the pinky/ring misfires with a single 220 ms term. The notes stay in
+      [`docs/per-finger-tapping-term.md`](docs/per-finger-tapping-term.md) in case.
 - [x] Resolve the `get_tapping_term()` vs. QMK Settings question: vial-qmk's
       `quantum/vial.c` owns a non-`weak` `get_tapping_term()` (it wires up the
       QMK Settings runtime slider + per-tap-dance terms), so a keymap-level
@@ -166,3 +171,4 @@ external media; flash from an unrestricted computer):
 - _2026-06-14_ Bound Caps Word (`CW_TOGG`) on Layer 2; enabled Permissive Hold and set the tapping term to 275 ms (both runtime QMK Settings, persisted in `sweep.vil`). Aligned the compile-time `TAPPING_TERM` default to 275.
 - _2026-06-14_ Moved the Tab combo from `E+R` (a common, misfire-prone bigram) to `Q+W`, and relocated Caps Word to the right index home key.
 - _2026-11-10_ Swapped `+`/`_`, `` ` ``/`~`, and `\`/`|` on Layer 2 (`+` now sits next to `=`). Removed both `QK_BOOT` keys to prevent accidental use (bind them again in Vial before flashing). Raised the tapping term to 290 ms.
+- _2026-12-10_ Turned on Chordal Hold and Flow Tap (150 ms), lowered the tapping term to 220 ms and Quick Tap Term to 120 ms (all runtime, no flash). Added Alt/Gui/Shift on Nav's `S D F`, Home/PgUp/PgDn/End on Nav's left bottom row, and Del under Backspace. Updated `keymap.c` and the compile-time `TAPPING_TERM` to match.
